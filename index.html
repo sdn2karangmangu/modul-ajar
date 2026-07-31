@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Ajar AI · SD Negeri 2 Karangmangu</title>
+<meta name="description" content="Generator Modul Ajar Deep Learning Kurikulum Merdeka bertenaga AI, siap unduh sebagai dokumen Word.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a5f'/%3E%3Cpath d='M28 30h44M28 50h44M28 70h30' stroke='%23c9a227' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  :root{
+    --navy:#1e3a5f;
+    --navy-deep:#142943;
+    --gold:#c9a227;
+    --teal:#0f766e;
+    --cream:#faf7f0;
+    --paper:#fffdf8;
+    --ink:#2a2f38;
+  }
+  *{box-sizing:border-box}
+  body{ font-family:'Plus Jakarta Sans', sans-serif; background:var(--cream); color:var(--ink); }
+  .font-display{ font-family:'Fraunces', serif; }
+  .font-doc{ font-family:'Lora', serif; }
+
+  /* ---- Kop surat / letterhead ---- */
+  .letterhead{
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .letterhead .badge{
+    width:52px;height:52px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold), #8a6d13);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;
+    flex-shrink:0;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.35);
+  }
+  .letterhead-title{ font-family:'Fraunces',serif; font-weight:700; color:var(--navy); font-size:1.05rem; line-height:1.3; }
+  .letterhead-sub{ font-size:.72rem; color:#64748b; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
+
+  /* ---- Markdown preview (dokumen) ---- */
+  #preview-content{ font-family:'Lora', serif; }
+  #preview-content h1{ font-family:'Fraunces',serif; font-size:1.7rem; font-weight:700; margin:1.25rem 0 1.1rem; text-align:center; color:var(--navy); line-height:1.35; border-bottom:3px double var(--navy); padding-bottom:.7rem; }
+  #preview-content h2{ font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; margin:1.9rem 0 .8rem; color:#fff; background:var(--navy); padding:.55rem .9rem; border-radius:.4rem; line-height:1.4; }
+  #preview-content h3{ font-size:1.02rem; font-weight:700; margin:1.15rem 0 .45rem; color:var(--teal); border-bottom:1px solid #e2d9c4; padding-bottom:.2rem; }
+  #preview-content p{ margin-bottom:.95rem; line-height:1.7; text-align:justify; color:#3a3f47; }
+  #preview-content ul{ list-style:disc; margin-left:1.5rem; margin-bottom:1rem; }
+  #preview-content ol{ list-style:decimal; margin-left:1.5rem; margin-bottom:1rem; }
+  #preview-content li{ margin-bottom:.35rem; line-height:1.6; }
+  #preview-content table{ width:100%; border-collapse:collapse; margin:.75rem 0 1.4rem; background:#fff; font-size:.9rem; font-family:'Plus Jakarta Sans',sans-serif; }
+  #preview-content th, #preview-content td{ border:1px solid #cbb98f; padding:.6rem .8rem; text-align:left; vertical-align:top; }
+  #preview-content th{ background:var(--navy); color:#fff; font-weight:700; }
+  #preview-content tr:nth-child(even):not(.no-border tr){ background:#faf6ec; }
+  #preview-content strong{ font-weight:700; color:#0f172a; }
+  #preview-content table.no-border, #preview-content table.no-border th, #preview-content table.no-border td{ border:none !important; background:transparent !important; color:inherit !important; }
+
+  .page-break{ display:block; width:100%; border-bottom:2px dashed #c9b98a; margin:2.5rem 0; position:relative; }
+  .page-break::after{ content:"✂ Batas Halaman"; position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:var(--paper); padding:0 12px; color:#9a8a5f; font-size:.7rem; font-weight:700; letter-spacing:.05em; }
+
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-track{ background:#eee7d6; border-radius:4px; }
+  ::-webkit-scrollbar-thumb{ background:#c9b98a; border-radius:4px; }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--gold); }
+
+  .loader{ border:4px solid #e6ddc4; border-top:4px solid var(--gold); border-radius:50%; width:44px; height:44px; animation:spin .9s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .btn-primary{ background:var(--navy); }
+  .btn-primary:hover{ background:var(--navy-deep); }
+  .accent-ring:focus{ outline:none; box-shadow:0 0 0 3px rgba(201,162,39,.35); border-color:var(--gold); }
+
+  @media print{
+    body *{ visibility:hidden; }
+    #paperView, #paperView *{ visibility:visible; }
+    #paperView{ position:absolute; top:0; left:0; width:100%; box-shadow:none !important; border:none !important; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- Header -->
+<header class="bg-white/90 backdrop-blur shadow-sm z-10 border-b border-[#e6ddc4] sticky top-0">
+  <div class="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-3 p-4">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background:linear-gradient(135deg,var(--navy),var(--navy-deep))">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div>
+        <h1 class="font-display text-lg sm:text-xl font-bold text-[color:var(--navy)] leading-tight flex items-center gap-2">
+          Modul Ajar AI
+          <span class="text-white text-[10px] px-2 py-0.5 rounded-full uppercase font-bold tracking-wider" style="background:var(--gold)">Deep Learning</span>
+        </h1>
+        <p class="text-xs text-slate-500 font-medium">SD Negeri 2 Karangmangu · Kurikulum Merdeka</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btnHelp" class="text-xs px-3.5 py-2 rounded-full font-semibold border border-[#e6ddc4] text-slate-600 hover:bg-[#faf7f0] transition flex items-center gap-1.5">
+        <i class="fas fa-circle-question"></i> Bantuan API Key
+      </button>
+      <div class="hidden sm:flex items-center gap-2 text-white text-xs px-3.5 py-1.5 rounded-full font-semibold" style="background:var(--teal)">
+        <i class="fas fa-leaf"></i> Mindful · Meaningful · Joyful
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+
+  <!-- Form -->
+  <div class="bg-white rounded-2xl border border-[#e6ddc4] shadow-sm p-6">
+    <div class="flex items-center justify-between border-b border-[#f0ead9] pb-4 mb-5 flex-wrap gap-2">
+      <h2 class="font-display text-lg font-bold text-slate-800 flex items-center gap-2.5">
+        <i class="fas fa-sliders" style="color:var(--gold)"></i> Parameter Modul Ajar
+      </h2>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnSample" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#e6ddc4] text-slate-500 hover:bg-[#faf7f0] transition">
+          <i class="fas fa-wand-sparkles mr-1"></i>Isi Contoh
+        </button>
+        <span class="text-xs text-slate-400 font-medium">*Wajib diisi</span>
+      </div>
+    </div>
+
+    <form id="modulForm" class="space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Jenjang</label>
+          <select id="jenjang" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring bg-slate-50 font-medium">
+            <option value="SD" selected>SD / MI</option>
+            <option value="SMP">SMP / MTs</option>
+            <option value="SMA">SMA / MA</option>
+            <option value="SMK">SMK / MAK</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Fase</label>
+          <select id="fase" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring bg-slate-50 font-medium">
+            <option value="A">Fase A (Kelas 1-2)</option>
+            <option value="B" selected>Fase B (Kelas 3-4)</option>
+            <option value="C">Fase C (Kelas 5-6)</option>
+            <option value="D">Fase D (Kelas 7-9)</option>
+            <option value="E">Fase E (Kelas 10)</option>
+            <option value="F">Fase F (Kelas 11-12)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kelas</label>
+          <select id="kelas" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring bg-slate-50 font-medium" required></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Mata Pelajaran</label>
+          <input type="text" id="mapel" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required placeholder="Contoh: Matematika">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Bab / Topik Utama</label>
+          <input type="text" id="topik" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required placeholder="Contoh: Pecahan Sederhana">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Sub Topik (Opsional)</label>
+          <input type="text" id="subtopik" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" placeholder="Contoh: Membandingkan Pecahan">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alokasi Waktu</label>
+          <input type="text" id="waktu" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required placeholder="Contoh: 6 JP (2x35 menit) - 3 Pertemuan">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Model Pembelajaran</label>
+          <input type="text" id="model" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required placeholder="Contoh: Problem Based Learning">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Guru Penyusun</label>
+          <input type="text" id="teacher" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required placeholder="Nama lengkap beserta gelar">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Sekolah / Instansi</label>
+          <input type="text" id="school" value="SD Negeri 2 Karangmangu" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium" required>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            Gemini API Key <span class="text-slate-400 normal-case font-medium">(disimpan hanya di browser Anda)</span>
+          </label>
+          <div class="relative">
+            <input type="password" id="custom_api_key" class="w-full border border-slate-300 rounded-xl p-2.5 pr-9 text-sm accent-ring font-medium" placeholder="Tempel API key Gemini Anda" required>
+            <button type="button" id="toggleKey" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tujuan Pembelajaran</label>
+          <textarea id="tujuan" rows="3" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium resize-y" required placeholder="Tuliskan tujuan pembelajaran yang ingin dicapai murid..."></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Karakteristik Peserta Didik</label>
+          <textarea id="karakteristik" rows="3" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium resize-y" required placeholder="Minat, profil belajar, atau kondisi awal peserta didik..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Sarana & Prasarana</label>
+          <textarea id="sarpras" rows="2" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm accent-ring font-medium resize-y" required placeholder="Alat, media, dan sumber belajar yang digunakan..."></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pendekatan Pembelajaran</label>
+          <textarea rows="2" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm bg-slate-100 font-medium resize-none cursor-not-allowed" readonly>Deep Learning (Mindful, Meaningful, Joyful)</textarea>
+        </div>
+      </div>
+
+      <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="submit" id="btnGenerate" class="btn-primary text-white font-bold py-3.5 px-10 rounded-xl transition flex justify-center items-center shadow-lg">
+          <i class="fas fa-wand-magic-sparkles mr-2.5"></i> Generate Modul Ajar
+        </button>
+        <button type="button" id="btnCancel" class="hidden text-rose-600 border border-rose-200 font-bold py-3.5 px-8 rounded-xl hover:bg-rose-50 transition">
+          <i class="fas fa-stop mr-2"></i> Batalkan
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Output -->
+  <div class="bg-white rounded-2xl border border-[#e6ddc4] shadow-sm overflow-hidden flex flex-col">
+    <div class="bg-[#faf7f0] border-b border-[#e6ddc4] p-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-2">
+        <i class="far fa-file-lines" style="color:var(--navy)"></i>
+        <h3 class="font-bold text-slate-800">Preview Dokumen (Standar A4)</h3>
+      </div>
+      <div id="outputActions" class="hidden flex flex-wrap items-center gap-2">
+        <button id="btnEditToggle" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold py-2.5 px-4 rounded-xl transition flex items-center">
+          <i class="fas fa-pen mr-2"></i> Edit Teks
+        </button>
+        <button id="btnCopy" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold py-2.5 px-4 rounded-xl transition flex items-center">
+          <i class="fas fa-copy mr-2"></i> Salin Markdown
+        </button>
+        <button id="btnPrint" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold py-2.5 px-4 rounded-xl transition flex items-center">
+          <i class="fas fa-print mr-2"></i> Cetak / PDF
+        </button>
+        <button id="btnDownload" class="text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition flex items-center shadow-md" style="background:var(--teal)">
+          <i class="fas fa-file-word mr-2"></i> Unduh Word (.doc)
+        </button>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-8 bg-[#f0ead9] flex justify-center items-center min-h-[400px] relative">
+      <div id="loadingState" class="hidden absolute inset-0 bg-[color:var(--navy-deep)]/50 backdrop-blur-sm flex flex-col items-center justify-center z-20 p-6 text-center">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl flex flex-col items-center max-w-sm">
+          <div class="loader mb-4"></div>
+          <p class="font-display text-slate-800 font-bold text-lg mb-1">AI Sedang Menyusun Modul...</p>
+          <p id="loadingSub" class="text-xs text-slate-500 font-medium">Menerapkan sintak Deep Learning: Mindful, Meaningful, Joyful.</p>
+        </div>
+      </div>
+
+      <div id="emptyState" class="flex flex-col items-center justify-center text-center py-16 px-4">
+        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 text-2xl shadow-inner border border-[#e6ddc4]" style="color:var(--gold)">
+          <i class="fas fa-file-signature"></i>
+        </div>
+        <h4 class="font-display font-bold text-slate-700 text-lg mb-1">Belum Ada Dokumen Modul Ajar</h4>
+        <p class="text-sm text-slate-500 max-w-md">Lengkapi formulir di atas lalu klik <strong>Generate Modul Ajar</strong> untuk menyusun modul lengkap secara instan.</p>
+      </div>
+
+      <div id="paperView" class="hidden w-full max-w-[210mm] bg-[color:var(--paper)] shadow-2xl p-8 sm:p-14 rounded-sm border border-[#e6ddc4] my-4">
+        <div class="letterhead">
+          <div class="badge">SD</div>
+          <div>
+            <div class="letterhead-title" id="lhSchool">SD Negeri 2 Karangmangu</div>
+            <div class="letterhead-sub">Modul Ajar · Kurikulum Merdeka · Deep Learning</div>
+          </div>
+        </div>
+        <div id="preview-content" class="w-full break-words"></div>
+        <textarea id="editArea" class="hidden w-full min-h-[500px] border border-slate-300 rounded-xl p-4 text-sm font-mono leading-relaxed"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-slate-400 pb-6">
+    Dibuat untuk SD Negeri 2 Karangmangu · Rumah Koding Rembang · API key Anda tidak pernah dikirim ke server lain selain Google Gemini.
+  </footer>
+</main>
+
+<!-- Help Modal -->
+<div id="helpModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+    <div class="flex justify-between items-start mb-4">
+      <h3 class="font-display text-lg font-bold text-slate-800">Cara Mendapatkan Gemini API Key</h3>
+      <button id="btnCloseHelp" class="text-slate-400 hover:text-slate-600"><i class="fas fa-xmark text-lg"></i></button>
+    </div>
+    <ol class="list-decimal ml-5 space-y-2 text-sm text-slate-600">
+      <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="font-semibold underline" style="color:var(--navy)">aistudio.google.com/apikey</a> lalu masuk dengan akun Google Anda.</li>
+      <li>Klik <strong>Create API key</strong>, pilih atau buat project, lalu salin kunci yang muncul.</li>
+      <li>Tempelkan kunci tersebut ke kolom <strong>Gemini API Key</strong> pada formulir di atas.</li>
+      <li>Kunci hanya tersimpan di memori browser Anda selama halaman ini terbuka — tidak dikirim atau disimpan ke server manapun selain langsung ke Google.</li>
+    </ol>
+    <p class="text-xs text-slate-400 mt-4">Tingkat gratis Gemini API cukup untuk pemakaian rutin menyusun modul ajar harian.</p>
+  </div>
+</div>
+
+<script>
+  // ---------- Kelas options per Fase ----------
+  const kelasOptions = {
+    A: ["Kelas I (Satu)", "Kelas II (Dua)"],
+    B: ["Kelas III (Tiga)", "Kelas IV (Empat)"],
+    C: ["Kelas V (Lima)", "Kelas VI (Enam)"],
+    D: ["Kelas VII (Tujuh)", "Kelas VIII (Delapan)", "Kelas IX (Sembilan)"],
+    E: ["Kelas X (Sepuluh)"],
+    F: ["Kelas XI (Sebelas)", "Kelas XII (Duabelas)"]
+  };
+
+  const jenjangSelect = document.getElementById("jenjang");
+  const faseSelect = document.getElementById("fase");
+  const kelasSelect = document.getElementById("kelas");
+  const schoolInput = document.getElementById("school");
+  const lhSchool = document.getElementById("lhSchool");
+
+  function updateKelasOptions() {
+    const options = kelasOptions[faseSelect.value] || [];
+    kelasSelect.innerHTML = "";
+    options.forEach((k, i) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = k;
+      if (i === 0) opt.selected = true;
+      kelasSelect.appendChild(opt);
+    });
+  }
+
+  jenjangSelect.addEventListener("change", () => {
+    const map = { SD: "A", SMP: "D", SMA: "E", SMK: "E" };
+    faseSelect.value = map[jenjangSelect.value] || "A";
+    updateKelasOptions();
+  });
+  faseSelect.addEventListener("change", updateKelasOptions);
+  schoolInput.addEventListener("input", () => {
+    lhSchool.textContent = schoolInput.value || "Nama Sekolah";
+  });
+  updateKelasOptions();
+
+  // ---------- API key visibility toggle ----------
+  const keyInput = document.getElementById("custom_api_key");
+  document.getElementById("toggleKey").addEventListener("click", (e) => {
+    keyInput.type = keyInput.type === "password" ? "text" : "password";
+    e.currentTarget.querySelector("i").classList.toggle("fa-eye");
+    e.currentTarget.querySelector("i").classList.toggle("fa-eye-slash");
+  });
+
+  // ---------- Help modal ----------
+  const helpModal = document.getElementById("helpModal");
+  document.getElementById("btnHelp").addEventListener("click", () => helpModal.classList.remove("hidden"));
+  document.getElementById("btnCloseHelp").addEventListener("click", () => helpModal.classList.add("hidden"));
+  helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.add("hidden"); });
+
+  // ---------- Sample fill ----------
+  document.getElementById("btnSample").addEventListener("click", () => {
+    document.getElementById("mapel").value = "Matematika";
+    document.getElementById("topik").value = "Pecahan Sederhana";
+    document.getElementById("subtopik").value = "Membandingkan dan Mengurutkan Pecahan";
+    document.getElementById("waktu").value = "6 JP (2 x 35 menit) - 3 Pertemuan";
+    document.getElementById("model").value = "Problem Based Learning (PBL)";
+    document.getElementById("teacher").value = "Nama Guru, S.Pd.";
+    document.getElementById("tujuan").value = "Murid mampu membandingkan dan mengurutkan pecahan sederhana dengan penyebut yang sama maupun berbeda menggunakan benda konkret dan gambar.";
+    document.getElementById("karakteristik").value = "Murid kelas IV dengan gaya belajar visual dan kinestetik, sudah mengenal konsep pecahan dasar, senang belajar melalui permainan kelompok.";
+    document.getElementById("sarpras").value = "Kertas lipat, papan tulis, kartu pecahan, proyektor, LKPD cetak.";
+    showToast("Contoh data berhasil diisi. Silakan sesuaikan sebelum generate.", "info");
+  });
+
+  // ---------- Toast ----------
+  function showToast(message, type = "info") {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    const bg = type === "error" ? "bg-rose-600" : type === "success" ? "bg-emerald-600" : "bg-slate-800";
+    const icon = type === "error" ? "fa-circle-exclamation" : type === "success" ? "fa-circle-check" : "fa-circle-info";
+    toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl font-medium text-sm transition-all transform translate-y-2 opacity-0 pointer-events-auto flex items-center gap-3 max-w-md`;
+    toast.innerHTML = `<i class="fas ${icon}"></i><div class="flex-1">${message}</div>`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+    setTimeout(() => {
+      toast.classList.add("opacity-0", "-translate-y-2");
+      setTimeout(() => toast.remove(), 300);
+    }, 4500);
+  }
+
+  // ---------- Gemini call with model fallback + retry ----------
+  let activeAbortController = null;
+
+  async function callGemini(promptText, apiKey) {
+    // Ordered from newest/most capable to most widely-available fallback.
+    const candidateModels = [
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
+    ];
+    const delays = [1000, 2500, 5000];
+    const systemInstruction = "Anda adalah Asisten AI pembuat Modul Ajar ahli bersertifikat Kurikulum Merdeka dan Pengembang Deep Learning Indonesia.";
+    let lastError = null;
+
+    for (const modelName of candidateModels) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          activeAbortController = new AbortController();
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: activeAbortController.signal
+          });
+
+          if (!response.ok) {
+            if (response.status === 404) throw Object.assign(new Error(`Model ${modelName} tidak tersedia`), { skipModel: true });
+            if (response.status === 400) {
+              const errBody = await response.json().catch(() => null);
+              const msg = errBody?.error?.message || "Permintaan tidak valid. Periksa API key Anda.";
+              throw Object.assign(new Error(msg), { fatal: true });
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error("Respon kosong dari AI.");
+        } catch (err) {
+          if (err.name === "AbortError") throw err;
+          lastError = err;
+          if (err.fatal) throw err;
+          if (err.skipModel) break;
+          if (attempt === delays.length) break;
+          await new Promise((res) => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+    throw lastError || new Error("Gagal menghubungkan ke layanan AI Gemini.");
+  }
+
+  // ---------- Safety net: convert stray LaTeX to plain text ----------
+  // AI models sometimes slip in LaTeX (e.g. $\frac{1}{2}$) even when told not to.
+  // Since this app only renders plain Markdown (no MathJax/KaTeX), we convert
+  // the common patterns to readable plain text as a fallback.
+  function sanitizeMath(text) {
+    if (!text) return text;
+    let out = text;
+    // \frac{a}{b} -> a/b
+    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+    // \times, \div, \cdot -> unicode symbols
+    out = out.replace(/\\times/g, "×").replace(/\\div/g, "÷").replace(/\\cdot/g, "·");
+    // \sqrt{a} -> √a
+    out = out.replace(/\\sqrt\{([^{}]+)\}/g, "√$1");
+    // Superscript: a^{n} or a^n -> a^n (keep readable, drop braces)
+    out = out.replace(/\^\{([^{}]+)\}/g, "^$1");
+    // Strip leftover $$ ... $$ and $ ... $ delimiters, keeping inner content
+    out = out.replace(/\$\$([^$]+)\$\$/g, "$1");
+    out = out.replace(/\$([^$]+)\$/g, "$1");
+    // Remove any remaining stray backslash-commands like \text{...} -> keep inner text
+    out = out.replace(/\\text\{([^{}]+)\}/g, "$1");
+    return out;
+  }
+
+  // ---------- Form submit ----------
+  let generatedMarkdown = "";
+  const btnGenerate = document.getElementById("btnGenerate");
+  const btnCancel = document.getElementById("btnCancel");
+
+  document.getElementById("modulForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const apiKey = keyInput.value.trim();
+    if (!apiKey) {
+      showToast("Masukkan Gemini API Key terlebih dahulu. Klik \"Bantuan API Key\" jika belum punya.", "error");
+      keyInput.focus();
+      return;
+    }
+
+    const data = {
+      jenjang: document.getElementById("jenjang").value,
+      fase: document.getElementById("fase").value,
+      kelas: document.getElementById("kelas").value,
+      mapel: document.getElementById("mapel").value.trim(),
+      topik: document.getElementById("topik").value.trim(),
+      subtopik: document.getElementById("subtopik").value.trim(),
+      waktu: document.getElementById("waktu").value.trim(),
+      model: document.getElementById("model").value.trim(),
+      teacher: document.getElementById("teacher").value.trim(),
+      school: document.getElementById("school").value.trim(),
+      tujuan: document.getElementById("tujuan").value.trim(),
+      karakteristik: document.getElementById("karakteristik").value.trim(),
+      sarpras: document.getElementById("sarpras").value.trim(),
+    };
+
+    for (const [key, val] of Object.entries(data)) {
+      if (key === "subtopik") continue;
+      if (!val) {
+        showToast("Mohon lengkapi semua kolom wajib sebelum generate.", "error");
+        return;
+      }
+    }
+
+    const prompt = buildPrompt(data);
+
+    document.getElementById("emptyState").classList.add("hidden");
+    document.getElementById("paperView").classList.add("hidden");
+    document.getElementById("outputActions").classList.add("hidden");
+    document.getElementById("loadingState").classList.remove("hidden");
+    btnGenerate.disabled = true;
+    btnGenerate.classList.add("opacity-60", "cursor-not-allowed");
+    btnCancel.classList.remove("hidden");
+
+    try {
+      const responseText = await callGemini(prompt, apiKey);
+      generatedMarkdown = sanitizeMath(responseText);
+
+      marked.setOptions({ breaks: true, gfm: true });
+      document.getElementById("preview-content").innerHTML = marked.parse(responseText);
+      document.getElementById("editArea").value = responseText;
+      lhSchool.textContent = data.school;
+
+      document.getElementById("loadingState").classList.add("hidden");
+      document.getElementById("paperView").classList.remove("hidden");
+      document.getElementById("outputActions").classList.remove("hidden");
+      showToast("Modul Ajar Deep Learning berhasil disusun!", "success");
+      document.getElementById("paperView").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (error) {
+      if (error.name === "AbortError") {
+        showToast("Proses generate dibatalkan.", "info");
+      } else {
+        console.error("Error generation:", error);
+        showToast("Gagal memproses modul: " + error.message, "error");
+      }
+      document.getElementById("loadingState").classList.add("hidden");
+      document.getElementById("emptyState").classList.remove("hidden");
+    } finally {
+      btnGenerate.disabled = false;
+      btnGenerate.classList.remove("opacity-60", "cursor-not-allowed");
+      btnCancel.classList.add("hidden");
+      activeAbortController = null;
+    }
+  });
+
+  btnCancel.addEventListener("click", () => {
+    if (activeAbortController) activeAbortController.abort();
+  });
+
+  function buildPrompt(data) {
+    return `Bertindaklah sebagai Tim Ahli Kurikulum Nasional Indonesia yang terdiri dari Pengembang Kurikulum, Ahli Deep Learning, Pengawas Sekolah, dan Guru Penggerak.
+
+Susunlah MODUL AJAR PEMBELAJARAN MENDALAM (DEEP LEARNING) Kurikulum Merdeka secara LENGKAP, RINCI, PROFESIONAL, dan SIAP PAKAI.
+
+═══════════════════════════════════
+DATA MODUL AJAR
+═══════════════════════════════════
+Jenjang: ${data.jenjang}
+Fase: ${data.fase}
+Kelas: ${data.kelas}
+Mata Pelajaran: ${data.mapel}
+Bab / Topik: ${data.topik}
+Sub Topik: ${data.subtopik || '-'}
+Alokasi Waktu: ${data.waktu}
+Model Pembelajaran: ${data.model}
+Nama Penyusun: ${data.teacher}
+Nama Sekolah: ${data.school}
+
+Tujuan Pembelajaran: ${data.tujuan}
+Karakteristik Murid: ${data.karakteristik}
+Sarana & Prasarana: ${data.sarpras}
+Pendekatan: Deep Learning (Mindful, Meaningful, Joyful)
+
+═══════════════════════════════════
+FORMAT WAJIB OUTPUT (Markdown)
+═══════════════════════════════════
+
+COVER MODUL
+Tuliskan judul dan metadata cover modul dengan format rapi berikut:
+
+# MODUL AJAR PEMBELAJARAN MENDALAM (DEEP LEARNING)
+
+<div align="center">
+
+### **${data.mapel.toUpperCase()}**
+**Fase ${data.fase} - Kelas ${data.kelas}**
+**Topik: ${data.topik.toUpperCase()}**${data.subtopik ? ' | Subtopik: ' + data.subtopik : ''}
+
+<br>
+
+**Disusun Oleh:**
+### **${data.teacher}**
+**${data.school}**
+
+<br>
+
+*Pendekatan Deep Learning: Mindful, Meaningful, Joyful*
+
+</div>
+
+<div class="page-break" style="page-break-after: always;"></div>
+
+A. INFORMASI UMUM
+Buat tabel identitas umum modul.
+
+B. TUJUAN PEMBELAJARAN
+Jabarkan Tujuan Pembelajaran secara spesifik, terukur, dan berpusat pada murid.
+
+C. IDENTIFIKASI & ASESMEN AWAL
+1. Kesiapan Murid (Asesmen Diagnostik Awal & Pemetaan kelompok BB, MB, BSH, SDB menggunakan TABEL MARKDOWN).
+2. Fokus Dimensi Profil Lulusan (Pilih 4 dimensi relevan dari Keimanan/Kewargaan/Penalaran Kritis/Kreativitas/Kolaborasi/Kemandirian/Kesehatan/Komunikasi).
+
+D. DESAIN DAN KERANGKA PEMBELAJARAN
+Kerangka TP (Pengetahuan, Keterampilan, Sikap) dan Ekosistem Alat Belajar.
+
+E. PENGALAMAN BELAJAR (DEEP LEARNING SANGAT RINCI)
+Tampilkan sintak dari model (${data.model}) serta integrasi 3 prinsip Deep Learning:
+- Mindful (Kesadaran penuh & fokus)
+- Meaningful (Kebermaknaan & relevansi)
+- Joyful (Kegembiraan & pengalaman positif)
+
+FASE 1 : MEMAHAMI (Eksplorasi Makna & Pengetahuan)
+- Sintak Model Pembelajaran
+- Aktivitas Guru & Aktivitas Murid (Sebutkan poin Mindful, Meaningful, Joyful)
+
+FASE 2 : MENGAPLIKASI (Tindakan Nyata & Kolaborasi)
+- Sintak Model Pembelajaran
+- Aktivitas Guru & Aktivitas Murid (Sebutkan poin Mindful, Meaningful, Joyful)
+
+FASE 3 : MEREFLEKSI (Kesadaran Diri & Evaluasi)
+- Sintak Model Pembelajaran
+- Aktivitas Guru & Aktivitas Murid (Sebutkan poin Mindful, Meaningful, Joyful)
+
+F. ASESMEN PEMBELAJARAN
+1. Asesmen Diagnostik (Soal/Pertanyaan Pemantik)
+2. Asesmen Formatif (Rubrik Pengamatan)
+3. Asesmen Sumatif (Buat TABEL RUBRIK PENILAIAN detail dengan kolom: Aspek Penilaian, Belum Berkembang (BB), Mulai Berkembang (MB), Berkembang Sesuai Harapan (BSH), Sangat Berkembang (SDB)).
+
+G. LEMBAR KERJA PESERTA DIDIK (LKPD) & BAHAN AJAR
+Susun petunjuk LKPD yang komunikatif dan materi ringkas.
+
+H. PENGAYAAN & REMEDIAL
+Langkah khusus remedial untuk BB/MB dan pengayaan untuk SDB.
+
+I. LAMPIRAN & LEMBAR PENGESAHAN
+Di bagian paling bawah, WAJIB sertakan tabel tanda tangan transparan HTML berikut:
+<br><br>
+<table class="no-border" style="width: 100%; text-align: center;">
+  <tr>
+    <td style="width: 50%;">Mengetahui,<br>Kepala Sekolah<br><br><br><br><br><b>( __________________________ )</b><br>NIP. ...................................</td>
+    <td style="width: 50%;">......................, .................... <br>Guru Mata Pelajaran<br><br><br><br><br><b>(${data.teacher})</b><br>NIP. ...................................</td>
+  </tr>
+</table>
+
+KETENTUAN:
+- Gunakan Markdown terstandar. Semua tabel selain lembar pengesahan WAJIB format tabel markdown (menggunakan pipa |).
+- Teks deskripsi lengkap, profesional, dan TIDAK BOLEH terpotong di tengah kalimat.
+- JANGAN PERNAH menggunakan notasi LaTeX atau simbol matematika seperti $\\frac{1}{2}$, $x^2$, \\times, \\div, atau tanda dolar ($...$) dalam bentuk apa pun. Dokumen ini HANYA dirender sebagai teks Markdown biasa, bukan LaTeX, sehingga kode tersebut akan tampil rusak (mentah) di dokumen dan di Word.
+- Untuk pecahan, gunakan format teks biasa seperti "1/2", "1/3", "3/4", atau simbol unicode seperti ½ ⅓ ¼ ¾.
+- Untuk perkalian dan pembagian gunakan tanda × dan ÷ (unicode), bukan \\times atau \\div.
+- Untuk pangkat gunakan superskrip unicode jika perlu (contoh: x², 10³), atau tulis dengan kata (contoh: "2 pangkat 3").`;
+  }
+
+  // ---------- Edit toggle ----------
+  const previewContent = document.getElementById("preview-content");
+  const editArea = document.getElementById("editArea");
+  let isEditing = false;
+
+  document.getElementById("btnEditToggle").addEventListener("click", (e) => {
+    isEditing = !isEditing;
+    if (isEditing) {
+      editArea.value = generatedMarkdown;
+      previewContent.classList.add("hidden");
+      editArea.classList.remove("hidden");
+      e.currentTarget.innerHTML = '<i class="fas fa-eye mr-2"></i> Lihat Pratinjau';
+    } else {
+      generatedMarkdown = sanitizeMath(editArea.value);
+      previewContent.innerHTML = marked.parse(generatedMarkdown);
+      previewContent.classList.remove("hidden");
+      editArea.classList.add("hidden");
+      e.currentTarget.innerHTML = '<i class="fas fa-pen mr-2"></i> Edit Teks';
+      showToast("Perubahan teks disimpan ke pratinjau.", "success");
+    }
+  });
+
+  // ---------- Copy markdown ----------
+  document.getElementById("btnCopy").addEventListener("click", async () => {
+    const md = isEditing ? editArea.value : generatedMarkdown;
+    try {
+      await navigator.clipboard.writeText(md);
+      showToast("Markdown berhasil disalin ke clipboard.", "success");
+    } catch {
+      showToast("Gagal menyalin. Salin manual dari mode Edit Teks.", "error");
+    }
+  });
+
+  // ---------- Print ----------
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  // ---------- Word export ----------
+  // Word's HTML importer justifies short single-line paragraphs by stretching
+  // the spacing between words to fill the page width, which looks broken
+  // (e.g. "Fase   C   -   Kelas   VI"). We fix this by explicitly overriding
+  // alignment on short/cover-metadata paragraphs before handing off to Word.
+  function fixWordAlignment(htmlString) {
+    const doc = new DOMParser().parseFromString(htmlString, "text/html");
+
+    // Cover metadata lives inside <div align="center"> in the prompt template —
+    // keep those centered explicitly instead of letting them inherit justify.
+    doc.querySelectorAll('div[align="center"] p, div[align="center"] h1, div[align="center"] h2, div[align="center"] h3')
+      .forEach((el) => { el.style.textAlign = "center"; });
+
+    // Any other short paragraph (labels, one-liners) gets left-aligned instead
+    // of justified, since justify only looks right on multi-line body text.
+    doc.querySelectorAll("p").forEach((p) => {
+      if (p.style.textAlign) return;
+      const text = p.textContent.trim();
+      if (text.length > 0 && text.length < 90) {
+        p.style.textAlign = "left";
+      }
+    });
+
+    return doc.body.innerHTML;
+  }
+
+  document.getElementById("btnDownload").addEventListener("click", () => {
+    const md = isEditing ? editArea.value : generatedMarkdown;
+    if (!md) {
+      showToast("Tidak ada modul untuk diunduh. Silakan generate terlebih dahulu!", "error");
+      return;
+    }
+    try {
+      let htmlContent = marked.parse(md);
+      htmlContent = htmlContent.replace(
+        /<div class="page-break" style="page-break-after: always;"><\/div>/g,
+        '<br clear="all" style="page-break-before:always" />'
+      );
+      htmlContent = fixWordAlignment(htmlContent);
+
+      const topikName = (document.getElementById("topik").value || "modul").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+      const schoolName = document.getElementById("school").value || "";
+
+      const wordDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office'
+      xmlns:w='urn:schemas-microsoft-com:office:word'
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Modul Ajar Deep Learning</title>
+<!--[if gte mso 9]>
+<xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
+<![endif]-->
+<style>
+@page WordSection1 { size: 595.3pt 841.9pt; margin: 54.0pt 54.0pt 54.0pt 54.0pt; mso-header-margin: 36.0pt; mso-footer-margin: 36.0pt; mso-paper-source: 0; }
+div.WordSection1 { page: WordSection1; }
+body { font-family: 'Georgia', 'Times New Roman', serif; font-size: 11.0pt; line-height: 1.35; color: #000000; }
+.kop { text-align:center; border-bottom: 2pt solid #1e3a5f; padding-bottom: 8pt; margin-bottom: 14pt; font-family:'Arial',sans-serif; }
+.kop .s1{ font-weight:bold; font-size:13pt; color:#1e3a5f; }
+.kop .s2{ font-size:9pt; color:#555555; letter-spacing:1pt; text-transform:uppercase; }
+h1 { font-family: 'Arial', sans-serif; font-size: 16.0pt; text-align: center; font-weight: bold; margin-bottom: 12.0pt; color: #1e3a5f; text-transform: uppercase; }
+h2 { font-family: 'Arial', sans-serif; font-size: 12.0pt; font-weight: bold; margin-top: 16.0pt; margin-bottom: 8.0pt; color: #ffffff; background-color: #1e3a5f; padding: 5.0pt 7.0pt; }
+h3 { font-family: 'Arial', sans-serif; font-size: 11.0pt; font-weight: bold; margin-top: 12.0pt; margin-bottom: 4.0pt; color: #0f766e; border-bottom: 1.0pt solid #e2e8f0; padding-bottom: 2.0pt; }
+p { margin-bottom: 6.0pt; text-align: justify; }
+ul, ol { margin-bottom: 8.0pt; margin-left: 18.0pt; }
+li { margin-bottom: 3.0pt; text-align: justify; }
+table { width: 100% !important; border-collapse: collapse; margin-top: 6.0pt; margin-bottom: 12.0pt; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+th, td { border: 1.0pt solid #64748b; padding: 4.0pt 6.0pt; text-align: left; vertical-align: top; font-size: 10.5pt; }
+th { background-color: #1e3a5f; color: #ffffff; font-weight: bold; }
+tr { page-break-inside: avoid; }
+table.no-border, table.no-border th, table.no-border td { border: none !important; background-color: transparent !important; color: #000000 !important; }
+</style>
+</head>
+<body>
+<div class="WordSection1">
+<div class="kop"><div class="s1">${schoolName}</div><div class="s2">Modul Ajar &middot; Kurikulum Merdeka &middot; Deep Learning</div></div>
+${htmlContent}
+</div>
+</body>
+</html>`;
+
+      const blob = new Blob(["\ufeff", wordDoc], { type: "application/msword" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `Modul_Ajar_DeepLearning_${topikName}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      showToast("Modul Ajar berhasil diunduh sebagai Word (.doc)!", "success");
+    } catch (err) {
+      console.error("Export error:", err);
+      showToast("Gagal mengunduh file Word: " + err.message, "error");
+    }
+  });
+</script>
+</body>
+</html>
